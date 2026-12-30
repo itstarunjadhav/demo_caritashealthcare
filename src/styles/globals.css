@@ -1,0 +1,268 @@
+@import "tailwindcss";
+@import "./variables.css";
+
+@theme inline {
+  /* Semantic Brand Mapping */
+  --color-brand-navy: var(--color-primary);
+  --color-brand-navy-hover: var(--color-primary-hover);
+  --color-brand-navy-dark: var(--color-primary-dark);
+  --color-brand-navy-deep: var(--color-primary-deep);
+  --color-brand-navy-soft: var(--color-primary-soft);
+  --color-brand-navy-muted: var(--color-primary-muted);
+
+  --color-brand-gold: var(--color-secondary);
+  --color-brand-gold-hover: var(--color-secondary-hover);
+  --color-brand-gold-active: var(--color-secondary-active);
+  --color-brand-gold-soft: var(--color-secondary-soft);
+  --color-brand-gold-border: var(--color-secondary-border);
+
+  --color-brand-blue: var(--color-accent);
+  --color-brand-blue-hover: var(--color-accent-hover);
+  --color-brand-blue-soft: var(--color-accent-soft);
+
+  --color-brand-red: var(--color-error);
+  --color-success: var(--color-success);
+  --color-success-soft: var(--color-success-soft);
+  --color-warning: var(--color-warning);
+  --color-warning-soft: var(--color-warning-soft);
+  --color-error: var(--color-error);
+  --color-error-soft: var(--color-error-soft);
+
+  /* Surfaces & Ink */
+  --color-background: var(--color-background);
+  --color-surface: var(--color-surface);
+  --color-surface-elevated: var(--color-surface-elevated);
+  --color-surface-subtle: var(--color-surface-subtle);
+  --color-border: var(--color-border);
+  --color-border-strong: var(--color-border-strong);
+  --color-ink: var(--color-text-primary);
+  --color-ink-secondary: var(--color-text-secondary);
+  --color-ink-muted: var(--color-text-muted);
+
+  /* Typography */
+  --font-display: var(--font-display);
+  --font-sans: var(--font-sans);
+
+  /* Radius Scale Mapping */
+  --radius-token-xs: var(--radius-xs);
+  --radius-token-sm: var(--radius-sm);
+  --radius-token-md: var(--radius-md);
+  --radius-token-lg: var(--radius-lg);
+  --radius-token-xl: var(--radius-xl);
+  --radius-token-2xl: var(--radius-2xl);
+  --radius-token-3xl: var(--radius-3xl);
+  --radius-token-pill: var(--radius-pill);
+
+  /* Shadows */
+  --shadow-token-xs: var(--shadow-xs);
+  --shadow-token-sm: var(--shadow-sm);
+  --shadow-token-md: var(--shadow-md);
+  --shadow-token-lg: var(--shadow-lg);
+  --shadow-dropdown: var(--shadow-dropdown);
+  --shadow-dialog: var(--shadow-dialog);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    color: var(--color-text-primary);
+    background-color: var(--color-background);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: clip;
+  }
+
+  body {
+    overflow-x: clip;
+    line-height: 1.65;
+    background-color: var(--color-background);
+    color: var(--color-text-primary);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+    color: var(--color-primary);
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-accent);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Accessible skip link */
+.skip-link {
+  position: absolute;
+  inset-inline-start: 1rem;
+  inset-block-start: -100%;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  background-color: var(--color-secondary);
+  color: var(--color-primary);
+  font-weight: 700;
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-md);
+  transition: inset-block-start var(--duration-fast) var(--ease-out-expo);
+}
+
+.skip-link:focus {
+  inset-block-start: 1rem;
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+/* Screen-reader only utility */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* Subtle Swiss architectural grid textures */
+.swiss-grid-dark {
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+.swiss-grid-light {
+  background-image:
+    linear-gradient(to right, rgba(0, 56, 109, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 56, 109, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+}
+
+/* Faint tactile noise surface (CSS SVG filter data URI — zero network cost) */
+.surface-noise {
+  background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
+  background-size: 20px 20px;
+}
+
+/* Input interaction validation (:user-invalid with JS fallback class) */
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--color-error);
+  background-color: var(--color-error-soft);
+}
+
+.field-control:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--color-success);
+}
+
+/* Subtle custom scrollbars for dialogs/drawers */
+.subtle-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.subtle-scroll::-webkit-scrollbar-track {
+  background: var(--color-surface);
+}
+
+.subtle-scroll::-webkit-scrollbar-thumb {
+  background: var(--color-border-strong);
+  border-radius: var(--radius-pill);
+}
+
+/* Radix UI Accordion smooth keyframe transitions */
+@keyframes accordion-down {
+  from { height: 0; opacity: 0; }
+  to { height: var(--radix-accordion-content-height); opacity: 1; }
+}
+
+@keyframes accordion-up {
+  from { height: var(--radix-accordion-content-height); opacity: 1; }
+  to { height: 0; opacity: 0; }
+}
+
+.accordion-content[data-state='open'] {
+  animation: accordion-down var(--duration-base) var(--ease-out-expo);
+}
+
+.accordion-content[data-state='closed'] {
+  animation: accordion-up var(--duration-fast) var(--ease-standard);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-content[data-state='open'],
+  .accordion-content[data-state='closed'] {
+    animation: none;
+  }
+}
+
+/* Fade UI–inspired tactile button detent & sheen */
+.btn-tactile-sheen {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-tactile-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(
+    120px circle at var(--btn-x, 50%) var(--btn-y, 50%),
+    rgba(255, 255, 255, 0.24),
+    transparent 65%
+  );
+  opacity: 0;
+  transition: opacity var(--duration-fast) var(--ease-standard);
+}
+
+.btn-tactile-sheen:hover::after {
+  opacity: 1;
+}
+
+/* Confetti physics keyframes (compositor-only transform + opacity) */
+@keyframes confetti-pop {
+  0% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  70% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--tx), var(--ty), 0) rotate(var(--rot)) scale(0.45);
+  }
+}
+
+.confetti-piece {
+  position: absolute;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation: confetti-pop var(--cdur, 820ms) var(--ease-out-expo) forwards;
+}
+
+/* Dialog backdrop styling */
+dialog::backdrop {
+  background-color: rgba(0, 26, 51, 0.65);
+  backdrop-filter: blur(4px);
+}
